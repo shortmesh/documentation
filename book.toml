@@ -1,0 +1,6 @@
+[book]
+authors = ["Vanessa Christopher"]
+language = "en"
+multilingual = false
+src = "src"
+title = "ShortMesh Documentation"
