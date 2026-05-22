@@ -1,0 +1,57 @@
+name: Preview Deployment Pipeline
+
+on:
+  push:
+    branches:
+      - preview
+
+jobs:
+  build:
+    name: Build Application
+    runs-on: ubuntu-latest
+    environment:
+      name: preview
+      url: https://preview-3.relaysms.afkanerd.de
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup mdBook
+        uses: peaceiris/actions-mdbook@v2
+        with:
+          mdbook-version: "latest"
+
+      - name: Build project
+        run: |
+          mdbook build
+
+      - name: Securely Copy Artifacts to Server
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USER }}
+          key: ${{ secrets.SSH_KEY }}
+          source: "book/*"
+          target: ${{ secrets.BUILD_PATH }}
+          strip_components: 1
+          rm: false
+
+      - name: Execute Remote SSH Commands
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            set -e
+
+            echo "============================"
+            echo "🚀 Deploy Project ..."
+            echo "============================"
+            if ! ${{secrets.BUILD_CMD}}; then
+              echo "❌ Error deploying project!"
+              exit 1
+            fi
+            echo "==============================="
+            echo "✅ Deployment complete"
+            echo "==============================="

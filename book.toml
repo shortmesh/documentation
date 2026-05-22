@@ -1,6 +1,21 @@
+# Documentation for possible options in this file is at
+# https://rust-lang.github.io/mdBook/format/config.html
 [book]
-authors = ["Vanessa Christopher"]
-language = "en"
-multilingual = false
-src = "src"
 title = "ShortMesh Documentation"
+authors = ["ShortMesh Team"]
+language = "en"
+
+# The directory that documentation files are stored in
+src = "src"
+
+[output.html]
+# The source code URL of the repository
+git-repository-url = "https://github.com/shortmesh/documentation"
+
+# Remove the numbers that appear before each item in the sidebar, as they can
+# get quite messy as we nest deeper
+no-section-label = true
+
+# Additional HTML, JS, CSS that's injected into each page of the book.
+# More information available in docs/website_files/README.md
+additional-css = ["src/assets/css/base.css"]
